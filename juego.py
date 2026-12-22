@@ -1,5 +1,6 @@
 import random
 import pygame
+from historia import contar_historia
 
 pygame.init()
 pantalla = pygame.display.set_mode((900, 600))
@@ -12,6 +13,7 @@ vel = pygame.Vector2(0, 0)
 agujero = pygame.Vector2(600, 300)
 estrellas = [(random.randrange(900), random.randrange(600)) for _ in range(150)]
 
+contar_historia(pantalla, reloj)
 corriendo = True
 while corriendo:
     dt = min(reloj.tick(60) / 1000, 0.05)
