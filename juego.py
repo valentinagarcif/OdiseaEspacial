@@ -1,6 +1,9 @@
 import random
 import pygame
 from historia import contar_historia
+from luna import leccion_luna
+from reaccion import leccion_reaccion
+from energia import leccion_energia
 
 pygame.init()
 pantalla = pygame.display.set_mode((900, 600))
@@ -14,6 +17,9 @@ agujero = pygame.Vector2(600, 300)
 estrellas = [(random.randrange(900), random.randrange(600)) for _ in range(150)]
 
 contar_historia(pantalla, reloj)
+leccion_luna(pantalla, reloj)
+leccion_reaccion(pantalla, reloj)
+leccion_energia(pantalla, reloj)
 corriendo = True
 while corriendo:
     dt = min(reloj.tick(60) / 1000, 0.05)
